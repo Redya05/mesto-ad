@@ -1,0 +1,17 @@
+{
+  "name": "mesto-ad",
+  "version": "1.0.0",
+  "description": "Проектная работа Mesto — подключение к API, UX форм и сборка кода",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && gh-pages -d dist"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0",
+    "vite": "^7.1.0"
+  }
+}
