@@ -345,8 +345,14 @@ if (logoElement) {
 }
 
 // отображение карточек и профиля с сервера
+const status = document.createElement("p");
+status.setAttribute("role", "status");
+status.style.textAlign = "center";
+status.textContent = "Загружаем профиль и карточки…";
+placesWrap.before(status);
 Promise.all([getCardList(), getUserInfo()])
   .then(([cards, userData]) => {
+    status.remove();
     currentUser = userData;
 
     profileTitle.textContent = userData.name;
@@ -367,7 +373,7 @@ Promise.all([getCardList(), getUserInfo()])
     });
   })
   .catch((err) => {
-    console.log(err);
+    status.textContent = "Не удалось загрузить данные. Обновите страницу, чтобы повторить.";
   });
 
 // настраиваем обработчики закрытия попапов
